@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,11 @@
 <title>Bier-Adventskalender – 24 Biersorten</title>
 
 <style>
+
+/* =========================
+   GRUNDEINSTELLUNGEN
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -17,29 +23,53 @@ body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
     color: white;
+
     background:
-        radial-gradient(circle at top, #164d79, transparent 45%),
-        linear-gradient(135deg, #06152e, #0b3155, #06152e);
+        radial-gradient(
+            circle at top,
+            #164d79,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #06152e,
+            #0b3155,
+            #06152e
+        );
+
     overflow-x: hidden;
 }
 
-/* Hintergrund */
+/* Schneeflocken */
 
-body::before {
-    content: "❄  ✦  ❄  ✧  ❄  ✦  ❄";
+.snow {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    font-size: 30px;
-    letter-spacing: 35px;
-    opacity: 0.15;
+    top: -20px;
+    color: white;
+    font-size: 20px;
+    opacity: 0.6;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
+    animation: snowfall linear infinite;
 }
 
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================
+   KOPFBEREICH
+========================= */
+
 header {
+    position: relative;
+    z-index: 1;
     text-align: center;
     padding: 40px 15px 25px;
 }
@@ -55,14 +85,17 @@ h1 {
     font-family: Georgia, serif;
     font-size: clamp(30px, 6vw, 58px);
     color: #f5d77b;
-    text-shadow: 0 4px 15px #0008;
+
+    text-shadow:
+        0 4px 15px #0008;
+
     margin-bottom: 15px;
 }
 
 .description {
     color: #d7e8f7;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .progress {
@@ -71,14 +104,22 @@ h1 {
     font-size: 15px;
 }
 
-/* Kalender */
+/* =========================
+   KALENDER
+========================= */
 
 .calendar {
+    position: relative;
+    z-index: 1;
+
     width: min(1100px, 94%);
     margin: 25px auto 60px;
+
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+
     gap: 16px;
+
     perspective: 1200px;
 }
 
@@ -86,56 +127,87 @@ h1 {
 
 .door {
     position: relative;
-    min-height: 145px;
+
+    min-height: 155px;
+
     border: 2px solid #d5b45b;
     border-radius: 12px;
-    background: linear-gradient(145deg, #153e68, #082443);
+
+    background:
+        linear-gradient(
+            145deg,
+            #153e68,
+            #082443
+        );
+
     color: #f5d77b;
+
     cursor: pointer;
     overflow: hidden;
+
     box-shadow:
         0 8px 18px #0005,
         inset 0 0 15px #ffffff08;
-    transition: transform 0.3s, box-shadow 0.3s;
+
+    transition:
+        transform 0.35s,
+        box-shadow 0.35s,
+        background 0.35s;
 }
 
 .door:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 15px 30px #0008;
+    transform:
+        translateY(-7px)
+        rotateY(5deg)
+        scale(1.03);
+
+    box-shadow:
+        0 15px 30px #0008;
 }
 
 .door-number {
     position: absolute;
-    top: 8px;
+    top: 10px;
     left: 12px;
+
     font-size: 13px;
     color: #e8d18c;
 }
 
 .door-symbol {
     font-size: 38px;
-    margin-top: 20px;
+    margin-top: 25px;
     display: block;
 }
 
 .door-title {
     display: block;
+
     font-family: Georgia, serif;
     font-size: 18px;
+
     margin-top: 8px;
 }
 
 .door-subtitle {
     display: block;
+
     color: #d4e4f2;
     font-size: 11px;
+
     margin-top: 5px;
 }
 
 /* Geöffnete Türen */
 
 .door.opened {
-    background: linear-gradient(145deg, #9b762d, #d5b45b);
+    background:
+        linear-gradient(
+            145deg,
+            #9b762d,
+            #d5b45b
+        );
+
     color: #102b49;
     border-color: #fff0b0;
 }
@@ -148,17 +220,24 @@ h1 {
     color: #102b49;
 }
 
-/* Modal */
+/* =========================
+   INFORMATIONSFENSTER
+========================= */
 
 .modal {
     display: none;
+
     position: fixed;
     inset: 0;
+
     background: #020b18dd;
     backdrop-filter: blur(8px);
+
     z-index: 100;
+
     justify-content: center;
     align-items: center;
+
     padding: 15px;
 }
 
@@ -167,37 +246,61 @@ h1 {
 }
 
 .modal-content {
-    width: min(600px, 100%);
-    max-height: 90vh;
+    width: min(650px, 100%);
+    max-height: 92vh;
+
     overflow-y: auto;
-    background: linear-gradient(145deg, #123b62, #071b32);
+
+    background:
+        linear-gradient(
+            145deg,
+            #123b62,
+            #071b32
+        );
+
     border: 2px solid #d5b45b;
     border-radius: 20px;
+
     padding: 30px;
+
     position: relative;
-    box-shadow: 0 20px 70px #000a;
+
+    box-shadow:
+        0 20px 70px #000a;
+
     animation: appear 0.35s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(30px) scale(0.9);
+
+        transform:
+            translateY(30px)
+            scale(0.9);
     }
+
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+
+        transform:
+            translateY(0)
+            scale(1);
     }
 }
 
 .close {
     position: absolute;
+
     top: 12px;
     right: 15px;
+
     border: none;
     background: none;
+
     color: #f5d77b;
     font-size: 30px;
+
     cursor: pointer;
 }
 
@@ -205,21 +308,92 @@ h1 {
     color: #f5d77b;
     font-size: 13px;
     letter-spacing: 3px;
+
     margin-bottom: 10px;
 }
 
 .modal h2 {
     font-family: Georgia, serif;
+
     color: #f5d77b;
     font-size: 32px;
+
     margin-bottom: 10px;
 }
 
 .modal-description {
     color: #d7e8f7;
-    margin-bottom: 20px;
-    line-height: 1.5;
+
+    margin-bottom: 15px;
+
+    line-height: 1.6;
 }
+
+/* =========================
+   FOTOGRAFIEN
+========================= */
+
+.photo-container {
+    width: 100%;
+    margin: 15px 0 20px;
+}
+
+.beer-photo {
+    width: 100%;
+    height: 280px;
+
+    object-fit: contain;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 25px #0005;
+
+    display: block;
+}
+
+.photo-caption {
+    text-align: center;
+
+    font-size: 12px;
+    color: #b6cde2;
+
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.photo-caption a {
+    color: #f5d77b;
+    text-decoration: none;
+}
+
+.photo-caption a:hover {
+    text-decoration: underline;
+}
+
+.photo-loading {
+    width: 100%;
+    height: 280px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff10;
+
+    border-radius: 12px;
+
+    color: #f5d77b;
+
+    text-align: center;
+    padding: 20px;
+}
+
+/* =========================
+   INFORMATIONEN
+========================= */
 
 .info-list {
     display: grid;
@@ -228,11 +402,17 @@ h1 {
 
 .info-item {
     display: grid;
-    grid-template-columns: 130px 1fr;
+
+    grid-template-columns: 140px 1fr;
+
     gap: 10px;
+
     padding: 12px;
+
     background: #ffffff0a;
+
     border-radius: 9px;
+
     border-left: 3px solid #d5b45b;
 }
 
@@ -246,25 +426,39 @@ h1 {
     line-height: 1.5;
 }
 
+/* =========================
+   NAVIGATION
+========================= */
+
 .modal-footer {
     display: flex;
+
     justify-content: space-between;
     gap: 10px;
+
     margin-top: 25px;
 }
 
 .nav-button {
     padding: 12px 18px;
+
     background: #d5b45b;
     color: #102b49;
+
     border: none;
     border-radius: 8px;
+
     cursor: pointer;
+
     font-weight: bold;
+    font-size: 14px;
+
+    transition: 0.3s;
 }
 
 .nav-button:hover {
     background: #f5d77b;
+    transform: translateY(-2px);
 }
 
 .nav-button:disabled {
@@ -272,26 +466,37 @@ h1 {
     cursor: not-allowed;
 }
 
-/* Fußzeile */
+/* =========================
+   FUSSZEILE
+========================= */
 
 footer {
+    position: relative;
+    z-index: 1;
+
     text-align: center;
+
     padding: 25px;
+
     color: #b6cde2;
     font-size: 13px;
+
     border-top: 1px solid #ffffff15;
 }
 
-/* Handy */
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 
 @media (max-width: 700px) {
+
     .calendar {
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
 
     .door {
-        min-height: 125px;
+        min-height: 130px;
     }
 
     .door-symbol {
@@ -314,20 +519,59 @@ footer {
         grid-template-columns: 1fr;
         gap: 5px;
     }
+
+    .beer-photo {
+        height: 220px;
+    }
+
+    .photo-loading {
+        height: 220px;
+    }
 }
 
 @media (max-width: 400px) {
+
     .calendar {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .subtitle {
+        letter-spacing: 2px;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- =========================
+     SCHNEE
+========================= -->
+
+<div class="snow" style="left:10%; animation-duration:12s;">❄</div>
+<div class="snow" style="left:25%; animation-duration:17s;">✦</div>
+<div class="snow" style="left:45%; animation-duration:14s;">❄</div>
+<div class="snow" style="left:65%; animation-duration:19s;">✧</div>
+<div class="snow" style="left:85%; animation-duration:15s;">❄</div>
+
+<!-- =========================
+     HEADER
+========================= -->
+
 <header>
-    <div class="subtitle">WEIHNACHTEN · GASTRONOMIE · BIERKULTUR</div>
+
+    <div class="subtitle">
+        WEIHNACHTEN · GASTRONOMIE · BIERKULTUR
+    </div>
 
     <h1>🍺 Bier-Adventskalender</h1>
 
@@ -339,52 +583,103 @@ footer {
     <div class="progress" id="progress">
         0 von 24 Biersorten entdeckt
     </div>
+
 </header>
 
+<!-- =========================
+     KALENDER
+========================= -->
+
 <main>
+
     <div class="calendar" id="calendar"></div>
+
 </main>
 
 <footer>
     BIER-ADVENTSKALENDER · 24 BESONDERE BIERSORTEN
 </footer>
 
-<!-- Informationsfenster -->
+<!-- =========================
+     MODAL
+========================= -->
 
 <div class="modal" id="modal">
 
     <div class="modal-content">
 
-        <button class="close" id="close" aria-label="Schließen">
+        <button
+            class="close"
+            id="close"
+            aria-label="Schließen">
+
             &times;
+
         </button>
 
         <div class="modal-number" id="modalNumber"></div>
 
         <h2 id="modalTitle"></h2>
 
-        <p class="modal-description" id="modalDescription"></p>
+        <p
+            class="modal-description"
+            id="modalDescription">
+        </p>
 
-        <div class="info-list" id="infoList"></div>
+        <!-- Foto -->
+
+        <div
+            class="photo-container"
+            id="photoContainer">
+
+            <div class="photo-loading">
+                Foto wird geladen...
+            </div>
+
+        </div>
+
+        <!-- Informationen -->
+
+        <div
+            class="info-list"
+            id="infoList">
+        </div>
+
+        <!-- Navigation -->
 
         <div class="modal-footer">
 
-            <button class="nav-button" id="prev">
+            <button
+                class="nav-button"
+                id="prev">
+
                 ← Zurück
+
             </button>
 
-            <button class="nav-button" id="next">
+            <button
+                class="nav-button"
+                id="next">
+
                 Weiter →
+
             </button>
 
         </div>
 
     </div>
+
 </div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
 <script>
 
-/* 24 Biersorten mit allen Informationen */
+/* =========================
+   24 BIERSORTEN
+========================= */
 
 const beers = [
 
@@ -654,10 +949,16 @@ taste: "Säuerlich, leicht salzig und erfrischend"
 
 ];
 
-/* Kalender erstellen */
 
-const calendar = document.getElementById("calendar");
-const modal = document.getElementById("modal");
+/* =========================
+   KALENDER ERSTELLEN
+========================= */
+
+const calendar =
+    document.getElementById("calendar");
+
+const modal =
+    document.getElementById("modal");
 
 const opened = new Set();
 
@@ -670,11 +971,14 @@ beers.forEach((beer, index) => {
     door.className = "door";
 
     door.innerHTML = `
+
         <span class="door-number">
             TAG ${index + 1}
         </span>
 
-        <span class="door-symbol">🎁</span>
+        <span class="door-symbol">
+            🎁
+        </span>
 
         <span class="door-title">
             Türchen ${index + 1}
@@ -683,6 +987,7 @@ beers.forEach((beer, index) => {
         <span class="door-subtitle">
             Hier wartet eine Überraschung!
         </span>
+
     `;
 
     door.addEventListener("click", () => {
@@ -693,7 +998,10 @@ beers.forEach((beer, index) => {
 
 });
 
-/* Bierinformationen anzeigen */
+
+/* =========================
+   BIER ÖFFNEN
+========================= */
 
 function openBeer(index) {
 
@@ -703,28 +1011,46 @@ function openBeer(index) {
 
     opened.add(index);
 
-    document.querySelectorAll(".door")[index].classList.add("opened");
+    document
+        .querySelectorAll(".door")[index]
+        .classList.add("opened");
 
-    document.getElementById("modalNumber").textContent =
+    document.getElementById("modalNumber")
+        .textContent =
         `ADVENTSTÜRCHEN ${index + 1} VON 24`;
 
-    document.getElementById("modalTitle").textContent =
-        beer.name;
+    document.getElementById("modalTitle")
+        .textContent = beer.name;
 
-    document.getElementById("modalDescription").textContent =
-        beer.description;
+    document.getElementById("modalDescription")
+        .textContent = beer.description;
+
+    /* Foto laden */
+
+    loadBeerPhoto(beer.name);
+
+    /* Informationen */
 
     const information = [
+
         ["Biersorte", beer.name],
+
         ["Passendes Glas", beer.glass],
+
         ["Farbe", beer.color],
+
         ["Gärungsart", beer.fermentation],
+
         ["Region", beer.region],
+
         ["Trinktemperatur", beer.temperature],
+
         ["Geschmack", beer.taste]
+
     ];
 
-    const infoList = document.getElementById("infoList");
+    const infoList =
+        document.getElementById("infoList");
 
     infoList.innerHTML = "";
 
@@ -734,82 +1060,69 @@ function openBeer(index) {
 
         item.className = "info-item";
 
-        const labelElement = document.createElement("div");
+        const labelElement =
+            document.createElement("div");
+
         labelElement.className = "info-label";
+
         labelElement.textContent = label;
 
-        const valueElement = document.createElement("div");
+        const valueElement =
+            document.createElement("div");
+
         valueElement.className = "info-value";
+
         valueElement.textContent = value;
 
         item.appendChild(labelElement);
+
         item.appendChild(valueElement);
 
         infoList.appendChild(item);
 
     });
 
-    document.getElementById("prev").disabled = index === 0;
-    document.getElementById("next").disabled = index === beers.length - 1;
+    /* Navigation */
+
+    document.getElementById("prev").disabled =
+        index === 0;
+
+    document.getElementById("next").disabled =
+        index === beers.length - 1;
+
+    /* Fortschritt */
 
     updateProgress();
+
+    /* Fenster öffnen */
 
     modal.classList.add("active");
 
 }
 
-/* Fortschritt */
+
+/* =========================
+   FORTSCHRITT
+========================= */
 
 function updateProgress() {
 
-    document.getElementById("progress").textContent =
+    document.getElementById("progress")
+        .textContent =
         `${opened.size} von 24 Biersorten entdeckt`;
 
 }
 
-/* Zurück und Weiter */
 
-document.getElementById("prev").addEventListener("click", () => {
+/* =========================
+   FOTO LADEN
+========================= */
 
-    if (currentBeer > 0) {
-        openBeer(currentBeer - 1);
-    }
+let photoRequest = 0;
 
-});
+async function loadBeerPhoto(beerName) {
 
-document.getElementById("next").addEventListener("click", () => {
+    const requestId = ++photoRequest;
 
-    if (currentBeer < beers.length - 1) {
-        openBeer(currentBeer + 1);
-    }
-
-});
-
-/* Fenster schließen */
-
-document.getElementById("close").addEventListener("click", () => {
-    modal.classList.remove("active");
-});
-
-modal.addEventListener("click", (event) => {
-
-    if (event.target === modal) {
-        modal.classList.remove("active");
-    }
-
-});
-
-/* Escape-Taste */
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-        modal.classList.remove("active");
-    }
-
-});
-
-</script>
-
-</body>
-</html>
+    const photoContainer =
+        docu
